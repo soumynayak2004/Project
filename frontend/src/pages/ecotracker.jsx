@@ -15,7 +15,7 @@ import {
   XCircle,
 } from "lucide-react";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://kabbad-backend.onrender.com";
 
 function EcoTracker() {
   const [bookings, setBookings] = useState([]);

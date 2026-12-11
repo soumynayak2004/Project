@@ -27,7 +27,7 @@ function Profile() {
         }
 
         const response = await fetch(
-          "http://localhost:5000/api/auth/me",
+          "https://kabbad-backend.onrender.com/api/auth/me",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -85,7 +85,7 @@ function Profile() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/me",
+        "https://kabbad-backend.onrender.com/api/auth/me",
         {
           method: "PUT",
           headers: {
