@@ -1,0 +1,1175 @@
+
+/* KABBAD — RED EDITORIAL DESIGN */
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap');
+
+:root {
+  --red: #ed0927;
+  --red-dark: #a90020;
+  --burgundy: #4a0612;
+  --black: #19090c;
+  --cream: #f5e8d6;
+  --white: #fffaf5;
+  --muted: #c7aeb0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--black);
+  color: var(--white);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* MAIN APP */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background:
+    linear-gradient(145deg, #e90026 0%, #a0001c 35%, #4a0612 70%, #19090c 100%);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 255px;
+  min-width: 255px;
+  min-height: 100vh;
+  padding: 28px 17px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(32, 0, 8, 0.82);
+  border-right: 1px solid rgba(255,255,255,0.13);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 7px 35px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  color: var(--red-dark);
+  font-size: 25px;
+  border-radius: 50%;
+}
+
+.brand h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 25px;
+  letter-spacing: 1px;
+  color: white;
+  margin: 0;
+}
+
+.brand small {
+  font-size: 9px;
+  color: #e7bfc3;
+  letter-spacing: 0.5px;
+}
+
+.nav-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  color: #d39ba3;
+  padding: 0 11px 12px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 11px;
+  border-radius: 4px;
+  color: #e9d5d7;
+  font-size: 11px;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.nav-link:hover {
+  background: rgba(255,255,255,0.12);
+  color: white;
+}
+
+.nav-link.active {
+  background: var(--red);
+  color: white;
+  box-shadow: 0 5px 20px rgba(237,9,39,0.25);
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 18px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #ff9aa9;
+  border-radius: 3px;
+}
+
+.sidebar-bottom p {
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 9px 0 0;
+}
+
+/* MAIN CONTENT */
+
+.main-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 35px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  background: rgba(30,0,7,0.15);
+}
+
+.topbar p {
+  color: #f2cbd0;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.mobile-brand {
+  display: none;
+}
+
+.user-avatar {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--red-dark);
+  font-weight: 800;
+}
+
+/* PAGE CONTENT */
+
+.page-content {
+  max-width: 1550px;
+  margin: auto;
+  padding: 35px;
+}
+
+/* DASHBOARD HERO */
+
+.welcome {
+  min-height: 330px;
+  padding: 45px 48px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent !important;
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+
+/* DASHBOARD BACKGROUND BRAND TEXT */
+.dashboard-page .welcome::before {
+  content: "KABBAD";
+  right: -10px;
+  top: 30px;
+  white-space: nowrap;
+  font-size: clamp(75px, 13vw, 180px);
+  color: rgba(255, 255, 255, 0.20) !important;
+}
+
+
+.welcome::after {
+  content: 'RECYCLE';
+  position: absolute;
+  left: 8px;
+  bottom: -55px;
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(75px, 12vw, 170px);
+  color: rgba(55,0,9,0.13);
+  pointer-events: none;
+}
+.welcome > div:first-child {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.eyebrow {
+  color: #ffd5d8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  margin: 0 0 20px;
+}
+
+.welcome h1 {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(42px, 6vw, 76px);
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  line-height: 0.99;
+  margin: 0;
+  color: white;
+  max-width: 650px;
+}
+
+.welcome p:not(.eyebrow) {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #ffe3e5;
+  margin-top: 22px;
+  max-width: 420px;
+}
+
+.welcome-icon {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(65px, 10vw, 130px);
+  filter: drop-shadow(0 12px 15px rgba(40,0,0,0.3));
+  transform: rotate(-12deg);
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+  font-family: 'Anton', sans-serif;
+  font-size: 27px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: white;
+  margin: 39px 0 20px;
+}
+
+/* STAT CARDS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.stat-card {
+  min-height: 165px;
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+  color: var(--burgundy);
+  border-radius: 3px;
+  border-bottom: 4px solid var(--red);
+  transition: transform 0.25s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-icon {
+  font-size: 27px;
+  margin-bottom: 18px;
+}
+
+.stat-card p {
+  font-size: 11px;
+  font-weight: 700;
+  color: #79535a;
+  margin: 0;
+}
+
+.stat-card h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 34px;
+  font-weight: 400;
+  margin: 7px 0 0;
+  color: #a80020;
+}
+
+/* CONTENT PANELS */
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.panel {
+  padding: 27px;
+  background:lightblue;
+  border: 1px solid rgba(255,255,255,0.17);
+  border-radius: 3px;
+  color: white;
+}
+
+.panel h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin: 0 0 9px;
+}
+
+.panel > p {
+  color: #e0bfc2;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* EXPLORE LINKS */
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.explore-card {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: var(--cream);
+  color: var(--burgundy);
+  border-left: 4px solid var(--red);
+  font-size: 11px;
+  font-weight: 800;
+  transition: 0.25s;
+}
+
+.explore-card:hover {
+  background: var(--red);
+  color: white;
+  transform: translateX(4px);
+}
+
+/* JOURNEY */
+
+.journey-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.16);
+}
+
+.journey-item > span {
+  font-size: 26px;
+}
+
+.journey-item strong {
+  font-size: 12px;
+  color: white;
+}
+
+.journey-item p {
+  font-size: 11px;
+  color: #d5afb3;
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+
+/* FEATURE PAGES */
+
+.feature-page {
+  min-height: 330px;
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 20%, #ff3c50, transparent 30%),
+    linear-gradient(125deg, #f0092c, #a40020 75%, #510714);
+  border: none;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.2);
+}
+
+.feature-page::after {
+  content: 'KABBAD';
+  position: absolute;
+  right: -10px;
+  bottom: -40px;
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(65px, 12vw, 155px);
+  color: rgba(40,0,5,0.16);
+  pointer-events: none;
+}
+
+.feature-page .eyebrow {
+  color: #ffd1d7;
+}
+
+.feature-page h1 {
+  position: relative;
+  z-index: 1;
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1;
+  text-transform: uppercase;
+  margin: 25px 0 17px;
+}
+
+.feature-page > p:not(.eyebrow) {
+  position: relative;
+  z-index: 1;
+  max-width: 550px;
+  color: #ffe0e3;
+  font-size: 14px;
+}
+
+.notice {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  margin-top: 40px;
+  padding: 18px;
+  background: var(--cream);
+  color: var(--burgundy);
+  border-left: 5px solid var(--red-dark);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* GENERAL INTERACTIVE ELEMENTS */
+
+button {
+  cursor: pointer;
+}
+
+input, select, textarea {
+  max-width: 100%;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 65px;
+    min-width: 65px;
+    padding: 18px 7px;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 0 0 25px;
+  }
+
+  .brand > div:last-child,
+  .nav-label,
+  .nav-link span,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .nav-link {
+    justify-content: center;
+    padding: 13px 5px;
+  }
+
+  .topbar {
+    height: 62px;
+    padding: 0 14px;
+  }
+
+  .topbar p {
+    display: none;
+  }
+
+  .mobile-brand {
+    display: inline;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .page-content {
+    padding: 17px 13px;
+  }
+
+  .welcome {
+    min-height: 260px;
+    padding: 30px 22px;
+  }
+
+  .welcome h1 {
+    font-size: 43px;
+  }
+
+  .welcome-icon {
+    display: none;
+  }
+
+  .stats-grid {
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 15px;
+    min-height: 140px;
+  }
+
+  .stat-card h2 {
+    font-size: 27px;
+  }
+
+  .content-grid {
+    gap: 14px;
+  }
+
+  .panel {
+    padding: 19px;
+  }
+
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-page {
+    padding: 27px 21px;
+  }
+}
+
+@media (max-width: 380px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome h1 {
+    font-size: 36px;
+  }
+}
+
+/* KABBAD BRANDING OVERRIDES */
+
+.welcome::before {
+  content: "KABBAD";
+  right: -10px;
+  top: 30px;
+  white-space: nowrap;
+  font-size: clamp(75px, 13vw, 180px);
+}
+
+.welcome::after {
+  content: none;
+}
+
+.brand-icon {
+  overflow: hidden;
+  padding: 2px;
+  background: white;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.welcome-icon {
+  width: 155px;
+  height: 155px;
+  min-width: 155px;
+  padding: 5px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 700px) {
+  .welcome-icon {
+    display: none;
+  }
+}
+
+
+/* AUTOMATIC HIDE / SHOW SIDEBAR */
+
+.sidebar {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 255px !important;
+  min-width: 255px !important;
+  height: 100vh;
+  min-height: 100vh;
+  overflow-y: auto;
+  z-index: 2000;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  box-shadow: 8px 0 25px rgba(0, 0, 0, 0.25);
+}
+
+.sidebar.sidebar-open {
+  transform: translateX(0);
+}
+
+/* Invisible area at the left edge that reveals the sidebar */
+.sidebar-edge-trigger {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 100vh;
+  padding: 0;
+  border: none;
+  background: transparent;
+  z-index: 1999;
+  cursor: pointer;
+}
+
+.main-area {
+  width: 100%;
+  min-width: 0;
+  margin-left: 0;
+}
+
+/* VIDEO BACKGROUND TEXT VISIBILITY */
+/* Change text outside cards and colored content panels only */
+
+.video-page-content h1:not(:where(
+  [class*="card"],
+  [class*="Card"],
+  .panel,
+  .notice,
+  .welcome,
+  .feature-page
+) *),
+.video-page-content h2:not(:where(
+  [class*="card"],
+  [class*="Card"],
+  .panel,
+  .notice,
+  .welcome,
+  .feature-page
+) *),
+.video-page-content h3:not(:where(
+  [class*="card"],
+  [class*="Card"],
+  .panel,
+  .notice,
+  .welcome,
+  .feature-page
+) *),
+.video-page-content h4:not(:where(
+  [class*="card"],
+  [class*="Card"],
+  .panel,
+  .notice,
+  .welcome,
+  .feature-page
+) *),
+.video-page-content p:not(:where(
+  [class*="card"],
+  [class*="Card"],
+  .panel,
+  .notice,
+  .welcome,
+  .feature-page
+) *),
+.video-page-content label:not(:where(
+  [class*="card"],
+  [class*="Card"],
+  .panel,
+  .notice,
+  .welcome,
+  .feature-page
+) *),
+.video-page-content li:not(:where(
+  [class*="card"],
+  [class*="Card"],
+  .panel,
+  .notice,
+  .welcome,
+  .feature-page
+) *) {
+  color: #eaf6ff;
+}
+
+/* Mobile sidebar */
+@media (max-width: 700px) {
+  .sidebar {
+    width: 255px !important;
+    min-width: 255px !important;
+    padding: 28px 17px;
+  }
+
+  .sidebar .brand {
+    justify-content: flex-start;
+    padding: 5px 7px 35px;
+  }
+
+  .sidebar .brand > div:last-child,
+  .sidebar .nav-label,
+  .sidebar .nav-link span,
+  .sidebar .sidebar-bottom {
+    display: initial;
+  }
+
+  .sidebar .nav-link {
+    justify-content: flex-start;
+    padding: 12px 11px;
+  }
+
+  .sidebar .sidebar-bottom {
+    display: block;
+  }
+}
+
+
+
+
+/* =========================================
+   DASHBOARD VIDEO BACKGROUND
+   ========================================= */
+
+.dashboard-page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  padding: 0;
+  display: block;
+  background: #19090c;
+}
+
+.dashboard-page > .page-video-background {
+  position: fixed !important;
+  inset: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  object-fit: cover !important;
+  z-index: -2 !important;
+  pointer-events: none;
+}
+
+.dashboard-page > .page-video-overlay {
+  position: fixed !important;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(25, 3, 8, 0.65);
+  z-index: -1 !important;
+  pointer-events: none;
+}
+
+.dashboard-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1550px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 35px;
+}
+
+.dashboard-user {
+  color: #ffffff !important;
+  font-weight: 800;
+}
+
+.dashboard-activities .explore-card {
+  align-items: flex-start;
+  min-height: 105px;
+}
+
+.dashboard-activities .explore-card p {
+  margin: 7px 0 0;
+  color: #79535a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.activity-icon {
+  font-size: 25px;
+}
+
+.journey-progress {
+  width: 100%;
+  height: 10px;
+  margin-top: 15px;
+  overflow: hidden;
+  background: #c8aeb0;
+  border-radius: 10px;
+}
+
+.journey-progress div {
+  width: 0%;
+  height: 100%;
+  background: var(--red);
+  border-radius: 10px;
+}
+
+@media (max-width: 700px) {
+  .dashboard-content {
+    padding: 17px 13px;
+  }
+
+  .dashboard-page .welcome {
+    min-height: 260px;
+    padding: 30px 22px;
+  }
+}
+/* =====================================
+   VIDEO BACKGROUND PAGE LAYOUT FIX
+   Dashboard, Profile and Recycling Centers
+   ===================================== */
+
+/* Remove restrictions from the parent wrapper */
+.main-area > .page-content:has(.video-page) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+/* Main video page */
+.video-page {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+/* Video background */
+.video-page .page-video-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Video overlay */
+.video-page .page-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Page content above video */
+.video-page .video-page-content {
+  position: relative !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  min-height: 100vh;
+  max-width: 1550px;
+  margin: 0 auto;
+  padding: 35px;
+  box-sizing: border-box;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+  .video-page .video-page-content {
+    padding: 18px 13px;
+  }
+}
+
+/* =========================================
+   SHARED VIDEO BACKGROUND PAGES
+   Dashboard, Profile and Recycling Centers
+   ========================================= */
+
+.main-area > .page-content:has(.video-page) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.video-page:not(:has(.auth-card)) {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.video-page:not(:has(.auth-card)) > .page-video-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.video-page:not(:has(.auth-card)) > .page-video-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(35, 3, 3, 0.62);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.video-page:not(:has(.auth-card)) > .video-page-content {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: 1550px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 35px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+  .video-page:not(:has(.auth-card)) > .video-page-content {
+    padding: 18px 13px;
+  }
+}
+
+/* =========================================
+   TEXT VISIBILITY FIX
+   ========================================= */
+
+/* DASHBOARD: headings on video background */
+.dashboard-page .welcome h1,
+.dashboard-page .section-heading {
+  color: #ffffff !important;
+}
+
+/* DASHBOARD: welcome description */
+.dashboard-page .welcome p {
+  color: #ffe3e5 !important;
+}
+
+/* DASHBOARD: stat cards */
+.dashboard-page .stat-card,
+.dashboard-page .stat-card p,
+.dashboard-page .stat-card h2 {
+  color: #19090c !important;
+}
+
+/* DASHBOARD: activity cards */
+.dashboard-page .explore-card,
+.dashboard-page .explore-card strong,
+.dashboard-page .explore-card p {
+  color: #19090c !important;
+}
+
+/* DASHBOARD: light-blue panels need dark text */
+.dashboard-page .panel {
+  background: lightblue;
+  color: #19090c !important;
+}
+
+.dashboard-page .panel h2,
+.dashboard-page .panel p,
+.dashboard-page .panel strong,
+.dashboard-page .panel span {
+  color: #19090c !important;
+}
+
+/* OTHER PAGES: black text inside cards only */
+.page-content :is(
+  .stat-card,
+  .explore-card,
+  .center-card,
+  .notice,
+  .card,
+  .feature-card
+):not(.dashboard-page *) {
+  color: #000000;
+}
+
+.page-content :is(
+  .stat-card,
+  .explore-card,
+  .center-card,
+  .notice,
+  .card,
+  .feature-card
+):not(.dashboard-page *) :is(
+  h1, h2, h3, h4, p, span, strong, label, li
+) {
+  color: #000000;
+}
+/* DASHBOARD TEXT VISIBILITY */
+
+/* Text over video */
+.dashboard-page .welcome h1,
+.dashboard-page .welcome p,
+.dashboard-page .section-heading {
+  color: #ffffff !important;
+}
+
+/* Stat cards */
+.dashboard-page .stat-card,
+.dashboard-page .stat-card p,
+.dashboard-page .stat-card h2 {
+  color: #19090c !important;
+}
+
+/* Activity cards */
+.dashboard-page .explore-card,
+.dashboard-page .explore-card strong,
+.dashboard-page .explore-card p {
+  color: #19090c !important;
+}
+
+/* Light blue panels */
+.dashboard-page .panel {
+  background: lightblue !important;
+  color: #19090c !important;
+}
+
+.dashboard-page .panel h2,
+.dashboard-page .panel p,
+.dashboard-page .panel strong,
+.dashboard-page .panel span {
+  color: #19090c !important;
+}
+/* BLACK TEXT INSIDE CARDS ON NON-DASHBOARD, NON-PROFILE PAGES */
+
+.video-page:not(.dashboard-page):not(:has(.profile-card))
+:is(
+  .stat-card,
+  .explore-card,
+  .center-card,
+  .notice,
+  .card,
+  .feature-card,
+  .panel
+) {
+  color: #000000 !important;
+}
+
+.video-page:not(.dashboard-page):not(:has(.profile-card))
+:is(
+  .stat-card,
+  .explore-card,
+  .center-card,
+  .notice,
+  .card,
+  .feature-card,
+  .panel
+) * {
+  color: #000000 !important;
+}
+/* FORCE ALL TEXT INSIDE NESTED CARDS TO BLACK */
+/* Exclude Dashboard and Profile */
+
+.video-page:not(.dashboard-page):not(:has(.profile-card)) :is(
+  [class*="card"],
+  [class*="Card"],
+  .panel,
+  .notice,
+  .stat-card,
+  .explore-card,
+  .center-card,
+  .modal,
+  .modal-content
+) {
+  color: #000000 !important;
+}
+
+.video-page:not(.dashboard-page):not(:has(.profile-card)) :is(
+  [class*="card"],
+  [class*="Card"],
+  .panel,
+  .notice,
+  .stat-card,
+  .explore-card,
+  .center-card,
+  .modal,
+  .modal-content
+) :is(
+  h1, h2, h3, h4, h5, h6,
+  p, span, strong, b, label, small,
+  li, a, div
+) {
+  color: #000000 !important;
+}
+
+/* BLACK TEXT INSIDE WHITE CARDS ON THESE PAGES */
+.page-content:has([style*="background: rgb(255, 255, 255)"]) {
+  color: #000000;
+}
+
+.page-content :is(h2, h3, h4, p, li, strong, label, small) {
+  color: inherit;
+}
+
+.dashboard-page .welcome::before {
+  content: none !important;
+  display: none !important;
+}
