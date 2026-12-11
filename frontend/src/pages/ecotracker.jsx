@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import {
   Leaf,
@@ -15,6 +16,26 @@ import {
 } from "lucide-react";
 
 const API_URL = "https://kabbad-backend.onrender.com";
+
+async function readResponse(response) {
+  const text = await response.text();
+
+  let data;
+
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    throw new Error(
+      "The server returned an invalid response. Please check that the backend is deployed correctly."
+    );
+  }
+
+  if (!response.ok) {
+    throw new Error(data.message || "Request failed");
+  }
+
+  return data;
+}
 
 function EcoTracker() {
   const [bookings, setBookings] = useState([]);
@@ -82,12 +103,7 @@ function EcoTracker() {
         }
       );
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Unable to load bookings");
-      }
-
+      const data = await readResponse(response);
       setBookings(data.bookings || []);
     } catch (error) {
       setBookingError(error.message);
@@ -98,6 +114,11 @@ function EcoTracker() {
 
   // Permanently delete a booking
   async function deleteBooking(bookingId) {
+    if (!token) {
+      setBookingError("Please login again to delete this booking.");
+      return;
+    }
+
     const confirmed = window.confirm(
       "Are you sure you want to permanently delete this booking? This action cannot be undone."
     );
@@ -118,16 +139,15 @@ function EcoTracker() {
         }
       );
 
-      const data = await response.json();
+      const data = await readResponse(response);
 
-      if (!response.ok) {
+      if (data.success) {
+        setBookings((previous) =>
+          previous.filter((booking) => booking._id !== bookingId)
+        );
+      } else {
         throw new Error(data.message || "Unable to delete booking");
       }
-
-      // Remove booking from the page immediately
-      setBookings((previous) =>
-        previous.filter((booking) => booking._id !== bookingId)
-      );
     } catch (error) {
       setBookingError(error.message);
     } finally {
@@ -153,12 +173,7 @@ function EcoTracker() {
         }
       );
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Unable to load projects");
-      }
-
+      const data = await readResponse(response);
       setProjects(data.projects || []);
     } catch (error) {
       setProjectError(error.message);
@@ -231,11 +246,7 @@ function EcoTracker() {
         body: formData,
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Project upload failed");
-      }
+      const data = await readResponse(response);
 
       setProjects((previous) => [data.project, ...previous]);
 
