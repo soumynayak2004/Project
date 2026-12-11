@@ -22,6 +22,8 @@ import {
   Leaf,
   UserCircle,
   LogOut,
+  Menu,
+  X,
 } from "lucide-react";
 
 import kabbadLogo from "./assets/kabbad-logo.webp";
@@ -85,14 +87,21 @@ function CustomerLayout() {
   function handleLogout() {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+
     setMenuOpen(false);
     setSidebarOpen(false);
+
     navigate("/login", { replace: true });
+  }
+
+  function closeSidebar() {
+    setSidebarOpen(false);
   }
 
   return (
     <div className="app-layout">
-      {/* Sidebar reveal area: move mouse to the left edge */}
+
+      {/* Desktop sidebar reveal trigger */}
       <button
         type="button"
         className="sidebar-edge-trigger"
@@ -102,10 +111,29 @@ function CustomerLayout() {
         onClick={() => setSidebarOpen((open) => !open)}
       />
 
+      {/* Mobile sidebar overlay */}
+      {sidebarOpen && (
+        <button
+          type="button"
+          className="mobile-sidebar-overlay"
+          aria-label="Close navigation menu"
+          onClick={closeSidebar}
+        />
+      )}
+
+      {/* Sidebar */}
       <aside
-        className={`sidebar ${sidebarOpen ? "sidebar-open" : ""}`}
-        onMouseEnter={() => setSidebarOpen(true)}
-        onMouseLeave={() => setSidebarOpen(false)}
+        className={"sidebar " + (sidebarOpen ? "sidebar-open" : "")}
+        onMouseEnter={() => {
+          if (window.innerWidth > 768) {
+            setSidebarOpen(true);
+          }
+        }}
+        onMouseLeave={() => {
+          if (window.innerWidth > 768) {
+            setSidebarOpen(false);
+          }
+        }}
       >
         <div className="brand">
           <div className="brand-icon">
@@ -128,7 +156,7 @@ function CustomerLayout() {
               <NavLink
                 to={item.path}
                 key={item.path}
-                onClick={() => setSidebarOpen(false)}
+                onClick={closeSidebar}
                 className={({ isActive }) =>
                   isActive ? "nav-link active" : "nav-link"
                 }
@@ -163,6 +191,7 @@ function CustomerLayout() {
         </div>
       </aside>
 
+      {/* Main content */}
       <main className="main-area">
         <header className="topbar">
           <div>
@@ -170,67 +199,89 @@ function CustomerLayout() {
             <p>Environmental Awareness & Recycling</p>
           </div>
 
-          <div style={{ position: "relative" }}>
+          <div className="topbar-actions">
+
+            {/* Mobile hamburger menu */}
             <button
               type="button"
-              onClick={() => setMenuOpen(!menuOpen)}
-              style={{
-                width: "42px",
-                height: "42px",
-                borderRadius: "50%",
-                border: "none",
-                background: "#f5e8d5",
-                color: "#a00020",
-                fontWeight: "bold",
-                cursor: "pointer",
-              }}
+              className="mobile-menu-button"
+              aria-label={sidebarOpen ? "Close menu" : "Open menu"}
+              aria-expanded={sidebarOpen}
+              onClick={() => setSidebarOpen((open) => !open)}
             >
-              {initial}
+              {sidebarOpen ? <X size={25} /> : <Menu size={25} />}
             </button>
 
-            {menuOpen && (
-              <div
+            {/* Profile dropdown */}
+            <div style={{ position: "relative" }}>
+              <button
+                type="button"
+                onClick={() => setMenuOpen((open) => !open)}
+                aria-label="Open profile menu"
+                aria-expanded={menuOpen}
                 style={{
-                  position: "absolute",
-                  right: 0,
-                  top: "50px",
-                  width: "180px",
-                  background: "white",
-                  borderRadius: "8px",
-                  padding: "10px",
-                  boxShadow: "0 5px 20px rgba(0,0,0,0.2)",
-                  zIndex: 1000,
+                  width: "42px",
+                  height: "42px",
+                  borderRadius: "50%",
+                  border: "none",
+                  background: "#f5e8d5",
+                  color: "#a00020",
+                  fontWeight: "bold",
+                  cursor: "pointer",
                 }}
               >
-                <p style={{ padding: "5px 10px", fontSize: "13px" }}>
-                  {user.name || "User"}
-                </p>
+                {initial}
+              </button>
 
-                <NavLink
-                  to="/profile"
-                  onClick={() => setMenuOpen(false)}
-                  style={menuItemStyle}
-                >
-                  <UserCircle size={17} />
-                  My Profile
-                </NavLink>
-
-                <button
-                  type="button"
-                  onClick={handleLogout}
+              {menuOpen && (
+                <div
                   style={{
-                    ...menuItemStyle,
-                    width: "100%",
-                    border: "none",
+                    position: "absolute",
+                    right: 0,
+                    top: "50px",
+                    width: "180px",
                     background: "white",
-                    cursor: "pointer",
+                    borderRadius: "8px",
+                    padding: "10px",
+                    boxShadow: "0 5px 20px rgba(0,0,0,0.2)",
+                    zIndex: 1300,
                   }}
                 >
-                  <LogOut size={17} />
-                  Logout
-                </button>
-              </div>
-            )}
+                  <p
+                    style={{
+                      padding: "5px 10px",
+                      fontSize: "13px",
+                    }}
+                  >
+                    {user.name || "User"}
+                  </p>
+
+                  <NavLink
+                    to="/profile"
+                    onClick={() => setMenuOpen(false)}
+                    style={menuItemStyle}
+                  >
+                    <UserCircle size={17} />
+                    My Profile
+                  </NavLink>
+
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    style={{
+                      ...menuItemStyle,
+                      width: "100%",
+                      border: "none",
+                      background: "white",
+                      cursor: "pointer",
+                    }}
+                  >
+                    <LogOut size={17} />
+                    Logout
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </header>
 
