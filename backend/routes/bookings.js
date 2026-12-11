@@ -1,4 +1,11 @@
 
+const express = require("express");
+const mongoose = require("mongoose");
+const router = express.Router();
+
+const Booking = require("../models/booking");
+const { verifyToken } = require("./auth");
+
 // Permanently delete a booking
 router.delete("/:id", verifyToken, async (req, res) => {
   try {
@@ -21,15 +28,17 @@ router.delete("/:id", verifyToken, async (req, res) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       message: "Booking permanently deleted",
     });
   } catch (error) {
     console.error("Delete Booking Error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       message: "Unable to delete booking",
     });
   }
 });
+
+module.exports = router;
